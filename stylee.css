@@ -1,0 +1,348 @@
+/* Variables */
+:root {
+  --bg: #f5f7fbd3;
+  --card: #ffffffe3;
+  --text: #0d1829;
+  --muted: #62718d;
+  --accent: #0b6cf2;
+  --accent-600: #0959d6;
+  --glass: rgba(255, 255, 255, 0.555);
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(16, 24, 40, 0.06);
+  --max-width: 1100px;
+  --container-pad: 1.125rem;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+  font-size: 16px;
+  line-height: 1.6;
+  color-scheme: light;
+}
+
+/* Dark mode */
+:root.dark {
+  --bg: #0b1220;
+  --card: #061226;
+  --text: #a5b6c7;
+  --muted: #bcc1ca;
+  --accent: #4ea1ff;
+  --glass: rgba(255, 255, 255, 0.03);
+  --shadow: 0 10px 30px rgba(2, 6, 23, 0.7);
+  color-scheme: dark;
+}
+
+/* Reset & layout */
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: linear-gradient(180deg, var(--bg), rgba(255, 255, 255, 0.02));
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Container */
+.container {
+  width: calc(100% - 2 * var(--container-pad));
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+
+/* Header */
+.site-header {
+  backdrop-filter: blur(6px);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.6),
+    rgba(255, 255, 255, 0.35)
+  );
+  border-bottom: 1px solid rgba(15, 23, 36, 0.04);
+}
+:root.dark .site-header {
+  background: linear-gradient(
+    180deg,
+    rgba(6, 18, 38, 0.5),
+    rgba(6, 18, 38, 0.35)
+  );
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.header-grid {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Brand */
+.brand .logo {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  color: var(--accent-600);
+  text-decoration: none;
+  font-weight: 700;
+}
+.brand-text {
+  font-size: 0.95rem;
+}
+
+/* Nav */
+.main-nav {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+.main-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.5rem 0.6rem;
+  border-radius: 8px;
+}
+.main-nav a:hover {
+  color: var(--accent);
+}
+
+/* Theme toggle */
+.theme-toggle {
+  background: transparent;
+  border: 0;
+  font-size: 1.05rem;
+  cursor: pointer;
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+}
+
+/* HERO */
+.hero {
+  margin-top: 1.25rem;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.hero-inner {
+  display: flex;
+  gap: 1.25rem;
+  align-items: stretch;
+  padding: 1.6rem;
+}
+.hero-content {
+  flex: 1;
+  min-width: 0;
+}
+.kicker {
+  color: var(--accent);
+  font-weight: 700;
+  margin-top: 0.35rem;
+}
+.hero h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+.hero-desc {
+  color: var(--muted);
+  margin-top: 0.6rem;
+}
+.hero-actions {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.6rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 0.55rem 0.85rem;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--accent-600);
+}
+.btn.primary {
+  background: linear-gradient(90deg, var(--accent), var(--accent-600));
+  color: #f9fafa;
+  box-shadow: 0 8px 22px rgba(11, 108, 242, 0.12);
+}
+
+/* Hero media */
+.hero-media {
+  width: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-media img {
+  width: 100%;
+  border-radius: var(--radius);
+  object-fit: cover;
+}
+
+/* Card */
+.card {
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 1.1rem;
+  margin-top: 1.25rem;
+}
+
+/* Timeline */
+.timeline-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+.timeline-list li {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 0.85rem;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.267), transparent);
+}
+.timeline-list time {
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 90px;
+}
+.timeline-list h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.timeline-list p {
+  margin: 0;
+  color: rgba(116, 152, 173, 0.911);
+}
+
+/* Grid 2 columns */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  align-items: start;
+  margin-top: 1rem;
+}
+@media (min-width: 940px) {
+  .grid-2 {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+/* Sticky aside */
+.sticky {
+  position: relative;
+}
+@media (min-width: 940px) {
+  .sticky {
+    position: sticky;
+    top: 90px;
+  }
+}
+
+/* Bullets & note */
+.bullets {
+  padding-left: 1rem;
+}
+.bullets li {
+  margin-bottom: 0.5rem;
+  color: var(--muted);
+}
+
+/* Accordion (details) */
+.accordion {
+  margin-top: 0.8rem;
+  border-radius: 10px;
+  padding: 0.6rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.6), transparent);
+}
+.accordion summary {
+  list-style: none;
+  cursor: pointer;
+  font-weight: 700;
+  outline: none;
+}
+.accordion p {
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+
+/* Navigation buttons Back / Next */
+.navigation-buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.navigation-buttons .btn {
+  flex: 1;
+  text-align: center;
+}
+
+/* Footer */
+.site-footer {
+  margin-top: 2rem;
+  padding: 1rem 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* Responsive tweaks */
+@media (max-width: 820px) {
+  .hero-inner {
+    flex-direction: column;
+  }
+  .hero-media {
+    width: 100%;
+  }
+  .main-nav {
+    display: none;
+  }
+}
+
+/* Print */
+@media print {
+  :root,
+  :root.dark {
+    background: #fff !important;
+    color-scheme: light !important;
+  }
+  .site-header,
+  .site-footer,
+  .theme-toggle,
+  .btn {
+    display: none !important;
+  }
+  .container {
+    max-width: 100% !important;
+    padding: 0.5rem;
+  }
+  .card {
+    box-shadow: none;
+    border: 1px solid #eee;
+  }
+}
+
+/* ---------------------------------------------------- */
+/* FIX: TEKS MODE TERANG TIDAK HILANG */
+/* ---------------------------------------------------- */
+
+.timeline-list p,
+.hero-desc,
+.bullets li {
+  color: var(--text);
+}
